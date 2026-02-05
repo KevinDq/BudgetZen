@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BudgetZen</title>
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="app-header">
+        <div class="header-content">
+            <div class="logo">BudgetZen</div>
+            <nav class="nav">
+                <a href="index.html">Accueil</a>
+                <a href="dashboard.html">Tableau de bord</a>
+                <a href="transactions.html">Transactions</a>
+                <a href="categories.html">Catégories</a>
+                <a class="active" href="reports.html">Rapports</a>
+            </nav>
+        </div>
+  </header>
+
+  <img src="./assets/images/bg.jpg" id="bg" alt="#">
+  <main class="reports">
+   <div class="filters">
+        <label>
+            Mois :
+            <input type="month" id="reports-month-filter">
+        </label>
+    </div>
+    <p id="no-charts-message" class="no-data hidden">
+         Aucune donnée pour ce mois 📭
+    </p>
+    <section class="charts">    
+        <div class="chart-container">
+            <canvas id="reports-bar-chart"></canvas>
+        </div>
+        <div class="chart-container">
+            <canvas id="reports-pie-chart"></canvas>
+        </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BudgetZen</title>
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="header-content">
+        <div class="logo">BudgetZen</div>
+        <nav class="nav">
+            <a href="index.html">Accueil</a>
+            <a class="active" href="dashboard.html">Tableau de bord</a>
+            <a href="transactions.html">Transactions</a>
+            <a href="categories.html">Catégories</a>
+            <a href="reports.html">Rapports</a>
+        </nav>
+    </div>
+  </header>
+
+  <img src="./assets/images/bg.jpg" id="bg" alt="#">
+  <main>
+    <section class="dashboard-cards">
+
+        <div class="filters">
+            <label>
+                Mois :
+                <input type="month" id="dashboard-month-filter">
+            </label>
+        </div>
+
+        <div class="card" id="card-balance">
+            <h3>Solde</h3>
+            <p class="value" id="balance-value">0 €</p>
+        </div>
+
+        <div class="card">
+            <h3>Dépenses</h3>
+            <p class="value out" id="out-value">0 €</p>
+        </div>
+
+        <div class="card">
+            <h3>Revenus</h3>
+            <p class="value in" id="in-value">0 €</p>
+        </div>
+    </section>
+    <section class="last-transactions">
+        <h2>Dernières transactions</h2>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Libellé</th>
+                        <th>Catégorie</th>
+                        <th>Montant</th>
+                    </tr>
+                </thead>
+                <tbody id="last-transactions-body"></tbody>
+            </table>
+        </div>    
+        
+    </section>
+    <section class="charts">        
+
+        <div class="chart-container">
+            <canvas id="expenses-bar-chart"></canvas>
+        </div>
+
+        <div class="chart-container">
+            <canvas id="expenses-pie-chart"></canvas>
+        </div>
+    </section>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

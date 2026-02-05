@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BudgetZen</title>
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="app-header">
+        <div class="header-content">
+            <div class="logo">BudgetZen</div>
+            <nav class="nav">
+                <a href="index.html">Accueil</a>
+                <a href="dashboard.html">Tableau de bord</a>
+                <a href="transactions.html">Transactions</a>
+                <a class="active" href="categories.html">Catégories</a>
+                <a href="reports.html">Rapports</a>
+            </nav>
+        </div>
+  </header>
+
+  <img src="./assets/images/bg.jpg" id="bg" alt="#">
+  <main>
+    <section class="category-form">
+        <h2>Ajouter une catégorie</h2>
+
+        <form id="category-form">
+            <input type="text" id="cat-name" placeholder="Nom" required>
+            <input type="color" id="cat-color" value="#0984e3">
+            <button type="submit">Ajouter</button>
+        </form>
+        </section>
+
+        <section class="category-list">
+        <h2>Catégories</h2>
+
+        <ul id="categories-list"></ul>
+    </section>
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

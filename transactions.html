@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BudgetZen</title>
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="app-header">
+        <div class="header-content">
+            <div class="logo">BudgetZen</div>
+            <nav class="nav">
+                <a href="index.html">Accueil</a>
+                <a href="dashboard.html">Tableau de bord</a>
+                <a class="active" href="transactions.html">Transactions</a>
+                <a href="categories.html">Catégories</a>
+                <a href="reports.html">Rapports</a>
+            </nav>
+        </div>
+  </header>
+
+  <img src="./assets/images/bg.jpg" id="bg" alt="#"> 
+  <main>
+    <section class="transaction-form">
+        <h2>Ajouter une transaction</h2>
+
+        <form id="transaction-form">
+            <input type="date" id="tx-date" required>
+
+            <input type="text" id="tx-label" placeholder="Libellé" required>
+
+            <input type="number" id="tx-amount" placeholder="Montant" step="0.01" required>
+
+            <select id="tx-category"></select>
+
+            <select id="tx-type">
+            <option value="out">Dépense</option>
+            <option value="in">Revenu</option>
+            </select>
+
+            <button type="submit">Ajouter</button>
+        </form>
+        <div id="toast" class="toast hidden"></div>
+    </section>
+
+    <section class="transaction-list">
+        <h2>Transactions</h2>
+
+        <div class="filters">
+            <label>
+                Mois :
+                <input type="month" id="month-filter">
+            </label>
+        </div>
+
+        <input type="file" id="import-csv" accept=".csv" hidden>
+
+        <label for="import-csv" class="btn secondary">
+        📂 Importer CSV
+        </label> 
+
+        <button id="export-csv">Exporter CSV</button>
+
+        <div class="table-wrapper">
+            <table >
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Libellé</th>
+                        <th>Catégorie</th>
+                        <th>Montant</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody id="transactions-body"></tbody>
+            </table>
+        </div>
+        
+    </section>
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
